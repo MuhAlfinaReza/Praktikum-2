@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Form Pemesanan Barang</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      margin: 20px;
+    }
+    .container {
+      width: 800px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border: 1px solid #aaa;
+    }
+    nav {
+      border: 1px solid #000;
+      padding: 8px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #000;
+    }
+    .main-content {
+      display: flex;
+      gap: 20px;
+    }
+    .image-box {
+      width: 200px;
+      height: 200px;
+      border: 1px solid #000;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .image-box::before, .image-box::after {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 1px;
+      background: #000;
+    }
+    .image-box::before { transform: rotate(45deg); }
+    .image-box::after { transform: rotate(-45deg); }
+    .upload-btn {
+      margin-top: 10px;
+      display: block;
+    }
+    .form-container {
+      flex: 1;
+    }
+    .form-row {
+      display: flex;
+      margin-bottom: 10px;
+      align-items: flex-start;
+    }
+    .form-row label {
+      width: 140px;
+      font-size: 14px;
+    }
+    .form-row .input-field {
+      flex: 1;
+    }
+    input[type="text"], textarea, select {
+      width: 100%;
+      padding: 4px;
+      box-sizing: border-box;
+    }
+    textarea {
+      height: 80px;
+    }
+    .note {
+      font-size: 11px;
+      color: #555;
+      margin-top: 2px;
+    }
+    .checkbox-group {
+      margin-top: 5px;
+      font-size: 13px;
+    }
+    .btn-submit {
+      background-color: #27ae60;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 4px;
+      display: block;
+      margin: 20px auto 0 auto;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Navigation Bar -->
+    <nav>
+      <a href="#">Home</a> |
+      <a href="#">Generate Link</a> |
+      <a href="#">Transaction History</a> |
+      <a href="#">Policy</a> |
+      <a href="#">Logout</a>
+    </nav>
+
+    <form action="#" method="POST">
+      <div class="main-content">
+        <!-- Left Box Image -->
+        <div>
+          <div class="image-box"></div>
+          <input type="button" class="upload-btn" value="Upload Picture">
+        </div>
+
+        <!-- Form Right Fields -->
+        <div class="form-container">
+          <div class="form-row">
+            <label>Title Here</label>
+            <div class="input-field">
+              <input type="text" name="title" value="MacBook Air E800">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label>Description</label>
+            <div class="input-field">
+              <textarea name="description">Year : 2009&#10;Model&#10;Condition: Mint</textarea>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label>Account Number</label>
+            <div class="input-field">
+              <input type="text" name="account_number" value="123-456-789-0">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label>Bank</label>
+            <div class="input-field">
+              <select name="bank">
+                <option value="HSBC" selected>HSBC</option>
+                <option value="BCA">BCA</option>
+                <option value="Mandiri">Mandiri</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label>Account Holder</label>
+            <div class="input-field">
+              <input type="text" name="account_holder" value="Name Here">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label>Transaction</label>
+            <div class="input-field">
+              <select name="transaction_count" style="width: 50px;">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+              </select>
+              <div class="note">* If the transaction is for 3 person, choose 3 from the drop-down list</div>
+              
+              <div class="checkbox-group">
+                <input type="checkbox" id="send_mobile" name="send_mobile" checked>
+                <label for="send_mobile">Send to Mobile Phone</label><br>
+                <input type="checkbox" id="send_email" name="send_email" checked>
+                <label for="send_email">Send to Email</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label>Send to Mobile Phone</label>
+            <div class="input-field">
+              <input type="text" name="mobile_numbers" value="1234567890, 1234567891">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label>Send to Email</label>
+            <div class="input-field">
+              <input type="text" name="emails" value="m1mm2g13@aston.ac.uk, fyx_06@yahoo.com">
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit">Generate Link</button>
+    </form>
+  </div>
+
+</body>
+</html>

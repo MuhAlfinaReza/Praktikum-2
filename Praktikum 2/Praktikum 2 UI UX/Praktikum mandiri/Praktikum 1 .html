@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wireframe Hasil Pemesanan Barang</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background-color: #e0e0e0;
+            margin: 0;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Bingkai Utama Jendela Web Browser */
+        .window-frame {
+            width: 900px;
+            background-color: #ffffff;
+            border: 2px solid #000000;
+        }
+
+        /* Bagian Atas Browser */
+        .window-header {
+            border-bottom: 2px solid #000000;
+            padding: 12px 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #ffffff;
+        }
+        .nav-btn {
+            width: 0; 
+            height: 0; 
+            border-top: 7px solid transparent;
+            border-bottom: 7px solid transparent;
+        }
+        .btn-left { border-right: 12px solid #000000; }
+        .btn-right { border-left: 12px solid #000000; }
+        .btn-close {
+            font-size: 18px;
+            font-weight: bold;
+            margin: 0 5px;
+            cursor: default;
+        }
+        .btn-home {
+            width: 14px;
+            height: 12px;
+            border: 2px solid #000000;
+            border-top: none;
+            position: relative;
+            margin-right: 10px;
+        }
+        .btn-home::after {
+            content: "";
+            position: absolute;
+            top: -7px; left: -4px;
+            width: 0; height: 0;
+            border-left: 9px solid transparent;
+            border-right: 9px solid transparent;
+            border-bottom: 7px solid #000000;
+        }
+        .url-bar {
+            flex-grow: 1;
+            border: 2px solid #000000;
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .search-loop {
+            width: 14px;
+            height: 14px;
+            border: 2px solid #000000;
+            border-radius: 50%;
+            position: relative;
+        }
+        .search-loop::after {
+            content: "";
+            position: absolute;
+            bottom: -4px; right: -4px;
+            width: 5px; height: 2px;
+            background: #000000;
+            transform: rotate(45deg);
+        }
+
+        /* Area Halaman Dalam */
+        .window-body {
+            padding: 30px 40px;
+        }
+
+        /* Menu Pilihan Atas */
+        .nav-menu {
+            border: 2px solid #000000;
+            border-radius: 4px;
+            display: flex;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto 35px auto;
+            padding: 5px 0;
+            font-size: 13px;
+        }
+        .menu-opt {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+        .menu-opt:not(:last-child)::after {
+            content: "|";
+            position: absolute;
+            right: 0;
+            color: #000000;
+        }
+
+        /* Konten Utama Kiri & Kanan */
+        .content-container {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+        }
+
+        /* Kotak Gambar Silang Sisi Kiri */
+        .product-image-box {
+            width: 200px;
+            height: 200px;
+            border: 2px solid #000000;
+            position: relative;
+            flex-shrink: 0;
+        }
+        .product-image-box::before, .product-image-box::after {
+            content: "";
+            position: absolute;
+            width: 283px; /* Diagonal kotak 200x200 */
+            height: 2px;
+            background-color: #000000;
+            top: 50%; left: 50%;
+        }
+        .product-image-box::before { transform: translate(-50%, -50%) rotate(45deg); }
+        .product-image-box::after { transform: translate(-50%, -50%) rotate(-45deg); }
+
+        /* Struktur Tabel Utama Pengatur Form Kanan */
+        .form-grid-table {
+            flex-grow: 1;
+            font-size: 13px;
+            border-collapse: collapse;
+        }
+        .form-grid-table td {
+            padding: 4px 0;
+            vertical-align: top;
+        }
+        .col-label {
+            width: 140px;
+            text-align: left;
+        }
+        .col-dots {
+            width: 25px;
+            text-align: left;
+        }
+        
+        /* Model Input & Dropdown Kotak Kaku */
+        input[type="text"], select {
+            width: 100%;
+            max-width: 380px;
+            border: 2px solid #000000;
+            padding: 4px 6px;
+            font-size: 13px;
+            background-color: #ffffff;
+            outline: none;
+        }
+        select {
+            max-width: 280px;
+            appearance: none;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='10' height='10' viewBox='0 0 10 10'><path d='M0 3l5 5 5-5z'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 8px center;
+            padding-right: 25px;
+        }
+
+        /* Checkbox Teks Hijau */
+        .checkbox-area {
+            padding: 2px 0;
+        }
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #007a00; 
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .checkbox-row input {
+            margin: 0;
+            accent-color: #007a00;
+        }
+
+        /* Penempatan Tombol Submit */
+        .action-row {
+            padding-top: 20px !important;
+        }
+        .btn-submit-green {
+            background-color: #008000;
+            color: #ffffff;
+            border: 2px solid #000000;
+            padding: 6px 18px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Keterangan Teks Gambar Paling Bawah */
+        .bottom-title {
+            margin-top: 25px;
+            font-size: 20px;
+            color: #000000;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Frame Window Utama -->
+    <div class="window-frame">
+        
+        <!-- Header Atas Window -->
+        <div class="window-header">
+            <div class="nav-btn btn-left"></div>
+            <div class="nav-btn btn-right"></div>
+            <div class="btn-close">X</div>
+            <div class="btn-home"></div>
+            <div class="url-bar">
+                <span>http://</span>
+                <div class="search-loop"></div>
+            </div>
+        </div>
+
+        <!-- Bagian Dalam Halaman -->
+        <div class="window-body">
+            
+            <!-- Bar Navigasi Menu Atas -->
+            <div class="nav-menu">
+                <div class="menu-opt">Home</div>
+                <div class="menu-opt">Register</div>
+                <div class="menu-opt">Policy</div>
+                <div class="menu-opt">About</div>
+            </div>
+
+            <!-- Konten Utama Halaman -->
+            <div class="content-container">
+                
+                <!-- Sisi Kiri: Kotak Silang -->
+                <div class="product-image-box"></div>
+
+                <!-- Sisi Kanan: Form Data dengan Titik Dua Sejajar Tegak Lurus -->
+                <table class="form-grid-table">
+                    <tr>
+                        <td class="col-label">Title Here</td>
+                        <td class="col-dots">:</td>
+                        <td>MacBook Air £800</td>
+                    </tr>
+                    <tr>
+                        <td class="col-label">Description</td>
+                        <td class="col-dots">:</td>
+                        <td>
+                            Year : 2009<br>
+                            Model :<br>
+                            Condition : Mint
+                        </td>
+                    </tr>
+                    <tr style="height: 10px;"></tr>
+                    <tr>
+                        <td class="col-label">Total Amount</td>
+                        <td class="col-dots">:</td>
+                        <td>£800</td>
+                    </tr>
+                    <tr>
+                        <td class="col-label">Pay to</td>
+                        <td class="col-dots">:</td>
+                        <td>123-456-789-0</td>
+                    </tr>
+                    <tr style="height: 10px;"></tr>
+                    <tr>
+                        <td class="col-label">Payment Type</td>
+                        <td class="col-dots">:</td>
+                        <td>
+                            <select>
+                                <option>Visa Debit</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-label">Account Holder</td>
+                        <td class="col-dots">:</td>
+                        <td><input type="text" value="Name Here"></td>
+                    </tr>
+                    <tr>
+                        <td class="col-label">Account No</td>
+                        <td class="col-dots">:</td>
+                        <td><input type="text" value="123-456-789-0"></td>
+                    </tr>
+                    <tr>
+                        <td class="col-label"></td>
+                        <td class="col-dots"></td>
+                        <td class="checkbox-area">
+                            <div class="checkbox-row">
+                                <input type="checkbox" checked> Send to Mobile Phone
+                            </div>
+                            <div class="checkbox-row">
+                                <input type="checkbox" checked> Email me copy of transaction

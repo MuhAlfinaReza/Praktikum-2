@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black Goose Bistro | Pizza-on-Demand</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: inline-block;
+            width: 150px;
+            vertical-align: top;
+        }
+        .form-group input[type="text"], 
+        .form-group input[type="tel"], 
+        .form-group input[type="email"], 
+        .form-group textarea {
+            width: 300px;
+        }
+        .radio-group, .checkbox-group {
+            margin-left: 150px;
+        }
+        .radio-group label, .checkbox-group label {
+            display: block;
+            width: auto;
+        }
+        .submit-section {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Black Goose Bistro | Pizza-on-Demand</h2>
+    <p>Our 12" wood-fired pizzas are available for delivery. Build your custom pizza and we'll deliver it within an hour.</p>
+
+    <!-- Form dikirim ke URL spesifik dengan metode POST -->
+    <form action="http://blackgoosebistro.com/pizza.php" method="POST">
+        
+        <h3>Your Information</h3>
+        
+        <div class="form-group">
+            <label for="customername">Name:</label>
+            <input type="text" id="customername" name="customername" required>
+        </div>
+
+        <div class="form-group">
+            <label for="address">Address:</label>
+            <input type="text" id="address" name="address" required>
+        </div>
+
+        <div class="form-group">
+            <label for="telephone">Telephone Number:</label>
+            <input type="tel" id="telephone" name="telephone" required>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+
+        <div class="form-group">
+            <label for="instructions">Delivery instructions:</label>
+            <!-- Dibatasi maksimal 400 karakter dan memiliki placeholder -->
+            <textarea id="instructions" name="instructions" maxlength="400" placeholder="No more than 400 characters long" rows="4"></textarea>
+        </div>
+
+        <h3>Design Your Dream Pizza:</h3>
+        <p><em>Pizza specs</em></p>
+
+        <!-- Pilihan Crust (Radio Button) -->
+        <div class="form-group">
+            <label>Crust (Choose one):</label>
+            <div class="radio-group">
+                <label><input type="radio" name="crust" value="classic_white"> Classic white</label>
+                <label><input type="radio" name="crust" value="multigrain"> Multigrain</label>
+                <label><input type="radio" name="crust" value="cheese_stuffed"> Cheese-stuffed crust</label>
+                <label><input type="radio" name="crust" value="gluten_free"> Gluten-free</label>
+            </div>
+        </div>
+
+        <!-- Pilihan Toppings (Checkbox) dengan nama toppings[] -->
+        <div class="form-group">
+            <label>Toppings (Choose as many as you want):</label>
+            <div class="checkbox-group">
+                <!-- Red sauce otomatis tercentang saat halaman dimuat -->
+                <label><input type="checkbox" name="toppings[]" value="red_sauce" checked> Red sauce</label>
+                <label><input type="checkbox" name="toppings[]" value="white_sauce"> White sauce</label>
+                <label><input type="checkbox" name="toppings[]" value="mozzarella"> Mozzarella Cheese</label>
+                <label><input type="checkbox" name="toppings[]" value="pepperoni"> Pepperoni</label>
+                <label><input type="checkbox" name="toppings[]" value="mushrooms"> Mushrooms</label>
+                <label><input type="checkbox" name="toppings[]" value="peppers"> Peppers</label>
+                <label><input type="checkbox" name="toppings[]" value="anchovies"> Anchovies</label>
+            </div>
+        </div>
+
+        <!-- Menu Tarik Turun (Dropdown) untuk jumlah pizza -->
+        <div class="form-group">
+            <label for="number">Number<br>How many pizzas:</label>
+            <select id="number" name="number">
+                <option value="1" selected>1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+            </select>
+        </div>
+
+        <!-- Tombol Aksi -->
+        <div class="submit-section">
+            <input type="submit" value="Bring me a pizza!">
+            <input type="reset" value="Reset">
+        </div>
+
+    </form>
+
+</body>
+</html>
